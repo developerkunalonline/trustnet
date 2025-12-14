@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrustNet CyberCop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --neon-cyan: #22d3ee;
+        --neon-purple: #a78bfa;
+        --neon-red: #f87171;
+        --neon-green: #4ade80;
+      }
+      body {
+        background-color: #020617;
+        color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Rajdhani', sans-serif;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      
+      /* Dynamic Background Mesh */
+      .bg-mesh {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: 
+          radial-gradient(circle at 15% 50%, rgba(34, 211, 238, 0.08), transparent 25%),
+          radial-gradient(circle at 85% 30%, rgba(167, 139, 250, 0.08), transparent 25%);
+        z-index: -2;
+        pointer-events: none;
+      }
+
+      /* Moving Grid */
+      .cyber-grid {
+        position: fixed;
+        width: 200%;
+        height: 200%;
+        background-image: 
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        transform: perspective(1000px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+        animation: grid-move 40s linear infinite;
+        z-index: -1;
+        pointer-events: none;
+        mask-image: linear-gradient(to bottom, transparent 10%, black 40%, black 80%, transparent 100%);
+      }
+
+      @keyframes grid-move {
+        0% { transform: perspective(1000px) rotateX(60deg) translateY(0) translateZ(-200px); }
+        100% { transform: perspective(1000px) rotateX(60deg) translateY(60px) translateZ(-200px); }
+      }
+
+      /* Scanning Beam */
+      .scan-line {
+        position: absolute;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(to bottom, transparent, var(--neon-cyan), transparent);
+        box-shadow: 0 0 15px var(--neon-cyan);
+        animation: scan 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        opacity: 0.8;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      @keyframes scan {
+        0% { top: -10%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 110%; opacity: 0; }
+      }
+
+      /* Glass Panel */
+      .glass-panel {
+        background: rgba(15, 23, 42, 0.7);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      }
+      
+      .neon-glow-text { text-shadow: 0 0 10px rgba(34, 211, 238, 0.5); }
+      .neon-glow-border { box-shadow: 0 0 15px rgba(34, 211, 238, 0.2); }
+      
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+      /* Animation Utilities */
+      .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.5.1",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
